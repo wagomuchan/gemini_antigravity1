@@ -58,55 +58,76 @@ window.RARITY_LABELS = {
   4: { stars: '★★★★', name: 'でんせつ', className: 'rarity-4' }
 };
 
-// 畑の状態イラスト (手描き風SVG)
+// 畑の状態イラスト (木枠の土にそのままなじむ手描き風SVG)
 window.PLOT_SVGS = {
   empty: `
     <svg viewBox="0 0 120 110" aria-hidden="true">
-      <ellipse cx="60" cy="78" rx="44" ry="16" fill="#d8be98" stroke="#3a312a" stroke-width="2.4" stroke-dasharray="6 4"/>
-      <path d="M32 76 Q46 70 60 76 Q74 82 88 76" fill="none" stroke="#9e7346" stroke-width="2" stroke-linecap="round"/>
-      <path d="M52 46 L52 62 M44 54 L60 54" stroke="#8a7c70" stroke-width="2.6" stroke-linecap="round"/>
-      <text x="64" y="42" font-size="13" fill="#8a7c70" font-family="Yomogi, sans-serif">タップ!</text>
+      <ellipse cx="60" cy="84" rx="46" ry="16" fill="#704a26" opacity="0.45"/>
+      <ellipse cx="60" cy="81" rx="42" ry="13" fill="#8b5e34" stroke="#4a321c" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <path d="M36 81 Q48 76 60 81 Q72 86 84 81" fill="none" stroke="#684321" stroke-width="2" stroke-linecap="round"/>
+      <g class="svg-bob-soft">
+        <circle cx="60" cy="48" r="15" fill="#fffdf6" stroke="#3a312a" stroke-width="2.4"/>
+        <path d="M60 40 L60 56 M52 48 L68 48" stroke="#69a75c" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
     </svg>`,
   planted: `
     <svg viewBox="0 0 120 110" aria-hidden="true">
-      <ellipse cx="60" cy="80" rx="44" ry="16" fill="#b98e5e" stroke="#3a312a" stroke-width="2.5"/>
-      <path d="M40 79 Q60 58 80 79" fill="#9e7346" stroke="#3a312a" stroke-width="2.5" stroke-linejoin="round"/>
-      <ellipse cx="60" cy="68" rx="7" ry="9" fill="#f2d6a2" stroke="#3a312a" stroke-width="2.2" transform="rotate(-12 60 68)"/>
-      <circle cx="58" cy="67" r="1.4" fill="#3a312a"/>
-      <circle cx="63" cy="68" r="1.4" fill="#3a312a"/>
-      <path d="M68 46 Q88 30 98 44 Q102 52 86 54 L76 58 L78 52 Q66 51 68 46 Z" fill="#fffdf7" stroke="#3a312a" stroke-width="1.9"/>
-      <text x="74" y="48" font-size="10.5" fill="#3a312a" font-family="Yomogi, sans-serif">みず…</text>
+      <ellipse cx="60" cy="85" rx="46" ry="15" fill="#633f1e" opacity="0.5"/>
+      <path d="M24 84 Q60 54 96 84 Z" fill="#9a6b3d" stroke="#3a312a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M40 82 Q60 66 80 82" fill="#82552b" opacity="0.5"/>
+      <g class="svg-wiggle">
+        <ellipse cx="60" cy="68" rx="8.5" ry="11" fill="#f5dca8" stroke="#3a312a" stroke-width="2.4" transform="rotate(-10 60 68)"/>
+        <circle cx="57" cy="67" r="1.6" fill="#3a312a"/>
+        <circle cx="63" cy="68" r="1.6" fill="#3a312a"/>
+        <path d="M58 72 Q60 74 62 72" fill="none" stroke="#3a312a" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <g class="svg-bob-soft">
+        <path d="M66 38 Q86 24 98 36 Q102 46 86 48 L75 53 L78 46 Q64 44 66 38 Z" fill="#fffdf7" stroke="#3a312a" stroke-width="2"/>
+        <path d="M82 32 Q78 39 82 42 Q86 39 82 32 Z" fill="#5c9bd6" stroke="#3a312a" stroke-width="1.5"/>
+      </g>
     </svg>`,
   growing1: `
     <svg viewBox="0 0 120 110" aria-hidden="true">
-      <ellipse cx="60" cy="82" rx="44" ry="15" fill="#9e7346" stroke="#3a312a" stroke-width="2.5"/>
-      <path d="M60 76 Q58 58 60 46" fill="none" stroke="#538f47" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M60 56 Q40 42 42 54 Q46 64 60 58" fill="#84c572" stroke="#3a312a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M60 54 Q80 38 79 52 Q74 62 60 56" fill="#99d684" stroke="#3a312a" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="34" cy="40" r="3" fill="#5c9bd6" opacity="0.8"/>
-      <circle cx="86" cy="36" r="2.4" fill="#5c9bd6" opacity="0.8"/>
+      <ellipse cx="60" cy="86" rx="46" ry="14" fill="#5e3b1b" opacity="0.52"/>
+      <path d="M24 85 Q60 62 96 85 Z" fill="#7c522c" stroke="#3a312a" stroke-width="2.5" stroke-linejoin="round"/>
+      <g class="svg-sway">
+        <path d="M60 76 Q58 55 60 40" fill="none" stroke="#47873c" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M60 52 Q36 36 38 50 Q42 62 60 56" fill="#82c96e" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M60 50 Q84 34 82 48 Q78 60 60 54" fill="#9de086" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="32" cy="34" r="3.4" fill="#6ab5f5" stroke="#3a312a" stroke-width="1.4"/>
+        <circle cx="88" cy="30" r="2.8" fill="#6ab5f5" stroke="#3a312a" stroke-width="1.4"/>
+      </g>
     </svg>`,
   growing2: `
     <svg viewBox="0 0 120 110" aria-hidden="true">
-      <ellipse cx="60" cy="84" rx="45" ry="15" fill="#8c6239" stroke="#3a312a" stroke-width="2.5"/>
-      <path d="M60 78 Q56 54 62 34" fill="none" stroke="#4f8944" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M60 62 Q32 48 36 62 Q42 74 60 66" fill="#7ec06d" stroke="#3a312a" stroke-width="2.3"/>
-      <path d="M61 58 Q89 44 85 59 Q79 70 61 62" fill="#95d480" stroke="#3a312a" stroke-width="2.3"/>
-      <ellipse cx="62" cy="34" rx="14" ry="13" fill="#f7e28b" stroke="#3a312a" stroke-width="2.4"/>
-      <text x="56" y="40" font-size="16" font-weight="bold" fill="#3a312a" font-family="Yomogi, sans-serif">?</text>
-      <path d="M36 28 L42 32 M84 26 L78 31" stroke="#d4443f" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="60" cy="87" rx="46" ry="14" fill="#5e3b1b" opacity="0.52"/>
+      <path d="M24 86 Q60 64 96 86 Z" fill="#7c522c" stroke="#3a312a" stroke-width="2.5" stroke-linejoin="round"/>
+      <g class="svg-sway">
+        <path d="M60 78 Q56 52 61 32" fill="none" stroke="#47873c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 62 Q28 46 33 61 Q40 74 60 66" fill="#77bf65" stroke="#3a312a" stroke-width="2.4"/>
+        <path d="M61 58 Q92 42 87 58 Q80 70 61 62" fill="#95db7e" stroke="#3a312a" stroke-width="2.4"/>
+        <ellipse cx="61" cy="31" rx="16" ry="15" fill="#ffe77a" stroke="#3a312a" stroke-width="2.6"/>
+        <text x="54" y="38" font-size="18" font-weight="bold" fill="#3a312a" font-family="Yomogi, sans-serif">?</text>
+        <path d="M34 24 L41 29 M86 22 L79 28" stroke="#e2524c" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
     </svg>`,
   ready: `
     <svg viewBox="0 0 120 110" aria-hidden="true">
-      <ellipse cx="60" cy="86" rx="45" ry="14" fill="#8c6239" stroke="#3a312a" stroke-width="2.5"/>
-      <path d="M34 78 Q24 52 44 58" fill="#7ec06d" stroke="#3a312a" stroke-width="2.2"/>
-      <path d="M86 78 Q96 52 76 58" fill="#95d480" stroke="#3a312a" stroke-width="2.2"/>
-      <path d="M40 82 Q36 42 60 40 Q84 42 80 82 Z" fill="#fff08d" stroke="#3a312a" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="52" cy="60" r="2.6" fill="#3a312a"/>
-      <circle cx="68" cy="60" r="2.6" fill="#3a312a"/>
-      <path d="M55 68 Q60 73 65 68" fill="none" stroke="#3a312a" stroke-width="2.3" stroke-linecap="round"/>
-      <path d="M60 14 L60 26 M32 24 L40 32 M88 24 L80 32" stroke="#d4443f" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M24 44 L31 46 M96 44 L89 46" stroke="#e89a2c" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="60" cy="88" rx="46" ry="14" fill="#5e3b1b" opacity="0.55"/>
+      <ellipse cx="60" cy="60" rx="38" ry="32" fill="#fff199" opacity="0.55"/>
+      <path d="M24 87 Q60 68 96 87 Z" fill="#7c522c" stroke="#3a312a" stroke-width="2.5" stroke-linejoin="round"/>
+      <g class="svg-ready-bounce">
+        <path d="M30 78 Q18 48 42 54" fill="#7bc468" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M90 78 Q102 48 78 54" fill="#96de80" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M36 82 C32 42 46 34 60 34 C74 34 88 42 84 82 Z" fill="#fff078" stroke="#3a312a" stroke-width="2.8" stroke-linejoin="round"/>
+        <circle cx="51" cy="57" r="3" fill="#3a312a"/>
+        <circle cx="69" cy="57" r="3" fill="#3a312a"/>
+        <ellipse cx="44" cy="63" rx="4" ry="2.2" fill="#f38282" opacity="0.65"/>
+        <ellipse cx="76" cy="63" rx="4" ry="2.2" fill="#f38282" opacity="0.65"/>
+        <path d="M54 65 Q60 71 66 65" fill="none" stroke="#3a312a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 8 L60 21 M28 19 L37 28 M92 19 L83 28" stroke="#e2524c" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 42 L27 44 M102 42 L93 44" stroke="#f2a22c" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
     </svg>`
 };
 
@@ -788,3 +809,155 @@ window.FRUITS = [
       </svg>`
   }
 ];
+
+// =====================================================
+// カスタム手描きゲームアイコン & 農園のなかまSVG
+// =====================================================
+window.GAME_ICONS = {
+  coin: `
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="14" fill="#ffd94a" stroke="#3a312a" stroke-width="2.6"/>
+      <circle cx="18" cy="18" r="9.5" fill="#ffe985" stroke="#c98f18" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="18" y="23" text-anchor="middle" font-size="13" font-weight="bold" fill="#8f5d08" font-family="Yomogi, sans-serif">へ</text>
+    </svg>`,
+  water: `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M18 30 L42 30 L40 50 C40 53 38 54 35 54 L23 54 C20 54 18 53 18 50 Z" fill="#6ab5f5" stroke="#3a312a" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M41 34 Q54 32 52 44 Q50 50 40 48" fill="none" stroke="#3a312a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M22 30 Q22 18 32 18 Q40 18 40 28" fill="none" stroke="#3a312a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M18 44 L8 31 L12 27 L18 36" fill="#6ab5f5" stroke="#3a312a" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="9" cy="27" rx="5" ry="3.5" fill="#a2d5ff" stroke="#3a312a" stroke-width="2.2" transform="rotate(-42 9 27)"/>
+      <circle cx="7" cy="18" r="2.2" fill="#4696e0"/>
+      <circle cx="14" cy="14" r="1.8" fill="#4696e0"/>
+    </svg>`,
+  energy: `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="19" y="14" width="26" height="40" rx="5" fill="#ff9f43" stroke="#3a312a" stroke-width="2.8"/>
+      <rect x="21" y="10" width="22" height="5" rx="2" fill="#dfe4ea" stroke="#3a312a" stroke-width="2.2"/>
+      <rect x="19" y="23" width="26" height="22" fill="#3a312a"/>
+      <polygon points="34,25 26,35 32,35 30,44 39,33 33,33" fill="#ffe64d" stroke="#ffe64d" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M12 22 L16 24 M48 20 L53 18 M50 38 L55 39" stroke="#ff7f24" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`,
+  pun: `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M12 26 C12 15 22 10 34 10 C47 10 55 17 55 28 C55 39 46 46 33 46 L23 54 L25 45 C16 43 12 36 12 26 Z" fill="#efe2ff" stroke="#3a312a" stroke-width="2.8" stroke-linejoin="round"/>
+      <text x="33" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#6f46a8" font-family="Yomogi, sans-serif">ダジャ</text>
+      <path d="M46 16 L51 11 M53 24 L59 22" stroke="#8e6eb8" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`,
+  rainbow: `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rbCanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff8da1"/>
+          <stop offset="35%" stop-color="#ffe066"/>
+          <stop offset="70%" stop-color="#8de699"/>
+          <stop offset="100%" stop-color="#7dc7ff"/>
+        </linearGradient>
+      </defs>
+      <path d="M18 30 L42 30 L40 50 C40 53 38 54 35 54 L23 54 C20 54 18 53 18 50 Z" fill="url(#rbCanGrad)" stroke="#3a312a" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M41 34 Q54 32 52 44 Q50 50 40 48" fill="none" stroke="#3a312a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M22 30 Q22 18 32 18 Q40 18 40 28" fill="none" stroke="#3a312a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M18 44 L8 31 L12 27 L18 36" fill="#ffe066" stroke="#3a312a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M49 12 L51 16 L55 18 L51 20 L49 24 L47 20 L43 18 L47 16 Z" fill="#ffd94a" stroke="#3a312a" stroke-width="1.5"/>
+      <path d="M12 10 L13.5 13 L16.5 14.5 L13.5 16 L12 19 L10.5 16 L7.5 14.5 L10.5 13 Z" fill="#ff8da1" stroke="#3a312a" stroke-width="1.4"/>
+    </svg>`,
+  scarecrow: `
+    <svg viewBox="0 0 80 96" aria-hidden="true">
+      <line x1="40" y1="38" x2="40" y2="92" stroke="#7a5430" stroke-width="5" stroke-linecap="round"/>
+      <line x1="14" y1="54" x2="66" y2="50" stroke="#7a5430" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M24 46 L56 44 L52 74 L28 74 Z" fill="#e67e56" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="40" cy="30" r="14" fill="#f7e4be" stroke="#3a312a" stroke-width="2.5"/>
+      <path d="M20 22 L60 20 L48 8 L32 9 Z" fill="#e8c362" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M33 28 L37 31 M37 28 L33 31 M43 28 L47 31 M47 28 L43 31" stroke="#3a312a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M35 36 Q40 40 45 36" fill="none" stroke="#3a312a" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+  cat: `
+    <svg viewBox="0 0 76 64" aria-hidden="true">
+      <ellipse cx="38" cy="44" rx="24" ry="15" fill="#fffdf7" stroke="#3a312a" stroke-width="2.6"/>
+      <path d="M20 34 L17 20 L29 27" fill="#f5b869" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M44 27 L55 20 L52 34" fill="#3a312a" stroke="#3a312a" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="36" cy="37" rx="16" ry="13" fill="#fffdf7" stroke="#3a312a" stroke-width="2.5"/>
+      <path d="M22 30 Q28 24 34 31" fill="#f5b869"/>
+      <path d="M28 36 Q31 39 34 36" fill="none" stroke="#3a312a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M38 36 Q41 39 44 36" fill="none" stroke="#3a312a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M34 41 Q36 43 38 41" fill="none" stroke="#3a312a" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M58 46 Q69 40 66 30" fill="none" stroke="#3a312a" stroke-width="3" stroke-linecap="round"/>
+      <text x="53" y="16" font-size="11" font-weight="bold" fill="#5c9bd6" font-family="Yomogi, sans-serif">zZ</text>
+    </svg>`,
+  pinwheel: `
+    <svg viewBox="0 0 64 92" aria-hidden="true">
+      <line x1="32" y1="36" x2="32" y2="88" stroke="#7a5430" stroke-width="4" stroke-linecap="round"/>
+      <g class="svg-spin-slow">
+        <path d="M32 32 L32 8 Q46 12 42 26 Z" fill="#ff8da1" stroke="#3a312a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 32 L56 32 Q52 46 38 42 Z" fill="#ffe066" stroke="#3a312a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 32 L32 56 Q18 52 22 38 Z" fill="#7dc7ff" stroke="#3a312a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 32 L8 32 Q12 18 26 22 Z" fill="#8de699" stroke="#3a312a" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="5" fill="#fffdf7" stroke="#3a312a" stroke-width="2.2"/>
+      </g>
+    </svg>`
+};
+
+// 農園主ランク表
+window.FARM_RANKS = [
+  { level: 1, exp: 0, title: 'かけだし農園主' },
+  { level: 2, exp: 40, title: 'どろんこ見習い' },
+  { level: 3, exp: 110, title: 'へんてこ研究員' },
+  { level: 4, exp: 220, title: 'ふざけ果物ハンター' },
+  { level: 5, exp: 380, title: '観察ノート名人' },
+  { level: 6, exp: 600, title: '伝説のふざけ農園王' }
+];
+
+// ばいてん（ショップ）アイテム
+window.SHOP_ITEMS = [
+  {
+    id: 'soil',
+    name: 'ふかふかの土',
+    icon: '🌱',
+    type: 'upgrade',
+    maxLevel: 4,
+    costs: [60, 140, 260, 420],
+    desc: 'レベルUPで果物の育つスピードが +15% ずつアップ！'
+  },
+  {
+    id: 'scarecrow',
+    name: 'レア呼びカカシ',
+    icon: '🧑‍🌾',
+    type: 'upgrade',
+    maxLevel: 3,
+    costs: [100, 240, 450],
+    desc: '畑にカカシが登場！レア・激レア・伝説の出現率がアップ！'
+  },
+  {
+    id: 'cat',
+    name: 'ひるね看板ネコ',
+    icon: '🐱',
+    type: 'unlock',
+    cost: 150,
+    desc: '柵の上でお昼寝する看板ネコ。なでる（タップ）と時々コインをくれるよ！'
+  },
+  {
+    id: 'pinwheel',
+    name: 'キラキラ風車',
+    icon: '🎡',
+    type: 'unlock',
+    cost: 220,
+    desc: '畑にクルクル回る風車が登場！収穫でもらえるコインが +25% アップ！'
+  },
+  {
+    id: 'rainbowBottle',
+    name: '虹じょうろ補充',
+    icon: '🌈',
+    type: 'consumable',
+    cost: 90,
+    desc: '激レア・伝説が出やすい「虹じょうろ」をすぐに +1 回ぶん補充！'
+  },
+  {
+    id: 'mysteryBox',
+    name: 'ひみつの果物箱',
+    icon: '🎁',
+    type: 'gacha',
+    cost: 160,
+    desc: 'レア(★★)以上が確定で1つ飛び出すお楽しみガチャ箱！'
+  }
+];
+
