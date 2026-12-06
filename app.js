@@ -401,9 +401,9 @@
 
     const weightedPool = candidates.map((fruit) => {
       const discovered = Boolean(state.collection[fruit.id]);
-      let weight = discovered ? 1 : 2.4;
+      let weight = discovered ? 1 : 2.8;
       if ((careId === 'rainbow' || minRarity >= 2) && !discovered) {
-        weight = 3.5;
+        weight = 4.2;
       }
       return { fruit, weight };
     });
@@ -541,7 +541,7 @@
 
     const collectedCount = Object.keys(state.collection).length;
     if (reward.isNew && collectedCount === window.FRUITS.length) {
-      showToast('🏆 全21種コンプリート！にっきに認定証が届いたよ！');
+      showToast(`🏆 全${window.FRUITS.length}種コンプリート！にっきに認定証が届いたよ！`);
     } else if (reward.earnedRainbow) {
       showToast('🌈 虹じょうろ が +1 たまったよ！');
     }
@@ -918,7 +918,7 @@
       empty.className = 'diary-empty';
       empty.style.gridColumn = '1 / -1';
       empty.textContent = activeFilter === 'missing'
-        ? '🎉 全21種コンプリート達成！'
+        ? `🎉 全${window.FRUITS.length}種コンプリート達成！`
         : '該当する果物がありません。';
       els.zukanGrid.appendChild(empty);
       return;

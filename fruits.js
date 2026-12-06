@@ -904,7 +904,9 @@ window.FARM_RANKS = [
   { level: 3, exp: 110, title: 'へんてこ研究員' },
   { level: 4, exp: 220, title: 'ふざけ果物ハンター' },
   { level: 5, exp: 380, title: '観察ノート名人' },
-  { level: 6, exp: 600, title: '伝説のふざけ農園王' }
+  { level: 6, exp: 600, title: '伝説のふざけ農園王' },
+  { level: 7, exp: 900, title: 'ふざけ果物博士' },
+  { level: 8, exp: 1300, title: '銀河のふざけ神' }
 ];
 
 // ばいてん（ショップ）アイテム
