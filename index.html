@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ふざけ農園の観察ノート｜へんてこ果物を育てて集める図鑑ゲーム</title>
+  <meta name="description" content="ゆるい手描きノートの畑に種をまいて、やる気ゼロみかんやマッチョりんご、存在しない梨など全21種のふざけた果物を収穫＆図鑑コレクションしよう！" />
+  <meta name="theme-color" content="#fbf7ee" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%23f7a440' stroke='%233a312a' stroke-width='4'/%3E%3Cpath d='M32 14 Q42 8 48 16 Q38 20 32 16' fill='%2369a75c' stroke='%233a312a' stroke-width='3'/%3E%3Cline x1='22' y1='34' x2='28' y2='36' stroke='%233a312a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='36' y1='36' x2='42' y2='34' stroke='%233a312a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M28 43 Q32 40 36 43' fill='none' stroke='%233a312a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <main class="notebook-shell">
+    <div class="notebook-inner">
+      <!-- ノート表紙ヘッダー -->
+      <header class="notebook-header">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div class="header-top-row">
+          <span id="today-date-tag" class="notebook-date-tag">📅 かんさつ記録</span>
+          <button id="sound-toggle-btn" class="sound-toggle-btn" type="button" aria-pressed="true">
+            🔊 音あり
+          </button>
+        </div>
+        <h1 class="site-title">
+          <span class="title-highlight">ふざけ農園</span>の観察ノート
+        </h1>
+        <p class="site-subtitle">種をまいて、へんてこ果物を全21種あつめよう</p>
+
+        <div class="progress-strip" aria-label="図鑑コンプリート進捗">
+          <div class="progress-bar-track">
+            <div id="header-progress-fill" class="progress-bar-fill"></div>
+          </div>
+          <span id="header-progress-count" class="progress-count-text">図鑑 0/21種</span>
+        </div>
+      </header>
+
+      <!-- タブナビゲーション -->
+      <nav class="nav-tabs" role="tablist" aria-label="ページ切替">
+        <button id="tab-btn-farm" class="nav-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-farm" data-tab="farm">
+          <span class="tab-icon" aria-hidden="true">🌱</span>
+          <span>はたけ</span>
+          <span id="farm-ready-badge" class="tab-badge is-hidden" aria-label="収穫できる果物の数">0</span>
+        </button>
+        <button id="tab-btn-zukan" class="nav-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-zukan" data-tab="zukan">
+          <span class="tab-icon" aria-hidden="true">📖</span>
+          <span>ずかん</span>
+        </button>
+        <button id="tab-btn-diary" class="nav-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-diary" data-tab="diary">
+          <span class="tab-icon" aria-hidden="true">📝</span>
+          <span>にっき</span>
+        </button>
+      </nav>
+
+      <!-- パネル1：はたけ -->
+      <section id="panel-farm" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-farm">
+        <div class="section-heading">
+          <h2>🚿 おせわアイテム</h2>
+          <span id="care-hint-text" class="helper-hint">選択中：💧 ふつうの水</span>
+        </div>
+
+        <div class="care-tray">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <div class="care-grid">
+            <button id="care-btn-water" class="care-btn is-selected" type="button" data-care="water" aria-pressed="true">
+              <span class="care-icon" aria-hidden="true">💧</span>
+              <span class="care-name">ふつうの水</span>
+              <span class="care-desc">ゆるかわ多め</span>
+            </button>
+            <button id="care-btn-energy" class="care-btn" type="button" data-care="energy" aria-pressed="false">
+              <span class="care-icon" aria-hidden="true">⚡</span>
+              <span class="care-name">謎のエナドリ</span>
+              <span class="care-desc">シュール・速い</span>
+            </button>
+            <button id="care-btn-pun" class="care-btn" type="button" data-care="pun" aria-pressed="false">
+              <span class="care-icon" aria-hidden="true">💬</span>
+              <span class="care-name">ダジャレ</span>
+              <span class="care-desc">ダジャレ多め</span>
+            </button>
+            <button id="care-btn-rainbow" class="care-btn" type="button" data-care="rainbow" aria-pressed="false">
+              <span id="rainbow-count-pill" class="rainbow-count-pill">×1</span>
+              <span class="care-icon" aria-hidden="true">🌈</span>
+              <span class="care-name">虹じょうろ</span>
+              <span class="care-desc">激レア・伝説UP</span>
+            </button>
+          </div>
+          <div class="care-status-line">
+            <span>たねをまいた畑をタップでおせわ！</span>
+            <span id="rainbow-meter-text" class="rainbow-meter">🌈 あと5回収穫で +1</span>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button id="plant-all-btn" class="sketch-btn btn-primary" type="button">
+            🌱 ぜんぶ種まき (6)
+          </button>
+          <button id="care-all-btn" class="sketch-btn btn-water" type="button">
+            💧 ぜんぶおせわ (0)
+          </button>
+        </div>
+
+        <div id="farm-grid" class="farm-grid" aria-label="ふざけ農園の畑 6マス">
+          <!-- app.js が6マスを描画 -->
+        </div>
+
+        <aside class="notebook-memo-box">
+          <strong>✏️ そだてかたメモ：</strong>
+          あき地をタップで種まき → おせわアイテムをあげる → 数秒で収穫！（育っている途中にタップすると応援して早く育つよ）
+        </aside>
+      </section>
+
+      <!-- パネル2：ずかん -->
+      <section id="panel-zukan" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-zukan">
+        <div class="section-heading">
+          <h2>📖 へんてこ果物ずかん</h2>
+          <span class="helper-hint">タップで観察メモを読む</span>
+        </div>
+
+        <div class="zukan-filters" role="group" aria-label="図鑑フィルター">
+          <button id="filter-all" class="filter-chip is-active" type="button" data-filter="all">ぜんぶ</button>
+          <button id="filter-yurukawa" class="filter-chip" type="button" data-filter="yurukawa">ゆるかわ脱力</button>
+          <button id="filter-dajare" class="filter-chip" type="button" data-filter="dajare">ダジャレ系</button>
+          <button id="filter-surreal" class="filter-chip" type="button" data-filter="surreal">シュール系</button>
+          <button id="filter-missing" class="filter-chip" type="button" data-filter="missing">未発見のみ</button>
+        </div>
+
+        <div id="zukan-grid" class="zukan-grid" aria-label="収穫した果物の図鑑一覧">
+          <!-- app.js が描画 -->
+        </div>
+      </section>
+
+      <!-- パネル3：にっき -->
+      <section id="panel-diary" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-diary">
+        <div class="section-heading">
+          <h2>📝 農園のにっき・きろく</h2>
+          <span class="helper-hint">自動で保存されます</span>
+        </div>
+
+        <div id="master-cert" class="master-cert is-hidden">
+          <h3>🏆 ふざけ農園マスター認定証</h3>
+          <p>全21種のへんてこ果物をすべて収穫しました！あなたは立派なふざけ農園主です。</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-sticky">
+            <div id="stat-collected" class="stat-value">0/21</div>
+            <div class="stat-label">見つけた種類</div>
+          </div>
+          <div class="stat-sticky">
+            <div id="stat-harvests" class="stat-value">0個</div>
+            <div class="stat-label">これまでに収穫</div>
+          </div>
+          <div class="stat-sticky">
+            <div id="stat-rare" class="stat-value">0/7</div>
+            <div class="stat-label">激レア・伝説</div>
+          </div>
+          <div class="stat-sticky">
+            <div id="stat-cares" class="stat-value">0回</div>
+            <div class="stat-label">おせわした回数</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>🕒 さいきんの収穫メモ</h2>
+        </div>
+        <ul id="diary-list" class="diary-list">
+          <!-- app.js が描画 -->
+        </ul>
+
+        <div class="danger-zone">
+          <p>セーブデータはこのブラウザ内に自動保存されています。</p>
+          <button id="reset-data-btn" class="sketch-btn btn-danger" type="button">記録をリセット</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 収穫お祝い & 図鑑詳細モーダル -->
+  <div id="fruit-modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-fruit-name">
+      <div class="washi-tape" aria-hidden="true"></div>
+      <button id="modal-close-x" class="modal-close-x" type="button" aria-label="閉じる">×</button>
+      <div id="modal-kicker" class="modal-kicker">No.01 を収穫したよ！</div>
+
+      <div id="modal-art-stage" class="modal-art-stage">
+        <span id="modal-new-stamp" class="new-hanko-stamp is-hidden">初発見！</span>
+      </div>
+
+      <h3 id="modal-fruit-name" class="modal-fruit-name">果物名</h3>
+      <div id="modal-badges" class="modal-badges"></div>
+
+      <div class="modal-specs">
+        <div class="spec-box">
+          <div class="spec-label">🍬 糖度</div>
+          <div id="modal-sugar" class="spec-val">-</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-label">🤪 ふざけ度</div>
+          <div id="modal-silliness" class="spec-val">-</div>
+        </div>
+      </div>
+
+      <div class="modal-note">
+        <span id="modal-note-label" class="modal-note-label">📝 観察メモ</span>
+        <span id="modal-note-text"></span>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-secondary-btn" class="sketch-btn" type="button">📖 図鑑を見る</button>
+        <button id="modal-primary-btn" class="sketch-btn btn-primary" type="button">はたけに戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="fruits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
