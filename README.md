@@ -1,0 +1,2 @@
+# gemini_antigravity1
+スマホからAntigravityでどこまでできるかな
