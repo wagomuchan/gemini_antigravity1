@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ふざけ農園の観察ノート｜へんてこ果物を育てて集める図鑑ゲーム</title>
-  <meta name="description" content="ゆるい手描きの農園で種をまいて、やる気ゼロみかんやマッチョりんご、存在しない梨など全21種のふざけた果物を収穫＆図鑑コレクションしよう！" />
+  <meta name="description" content="ゆるい手描きの農園で種をまいて、やる気ゼロみかんやマッチョりんご、存在しない梨など全63種のふざけた果物を収穫＆図鑑コレクションしよう！" />
   <meta name="theme-color" content="#fffdf6" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%23f7a440' stroke='%233a312a' stroke-width='4'/%3E%3Cpath d='M32 14 Q42 8 48 16 Q38 20 32 16' fill='%2369a75c' stroke='%233a312a' stroke-width='3'/%3E%3Cline x1='22' y1='34' x2='28' y2='36' stroke='%233a312a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='36' y1='36' x2='42' y2='34' stroke='%233a312a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M28 43 Q32 40 36 43' fill='none' stroke='%233a312a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +37,7 @@
           <span id="hud-coin-val">0</span>
         </div>
         <button id="hud-zukan-btn" class="hud-pill hud-zukan-pill" type="button" aria-label="図鑑を開く">
-          📖 <span id="hud-zukan-count">0/21</span>
+          📖 <span id="hud-zukan-count">0/63</span>
         </button>
         <button id="sound-toggle-btn" class="hud-sound-btn" type="button" aria-pressed="true" aria-label="効果音のオン・オフ">
           🔊
@@ -81,7 +81,7 @@
           <!-- 木の看板 -->
           <div class="garden-signboard">
             <h1 class="signboard-title">ふざけ農園</h1>
-            <div class="signboard-sub">めざせ全21種！</div>
+            <div class="signboard-sub">めざせ全63種！</div>
           </div>
 
           <!-- 草原の丘＆木の柵 -->
@@ -185,7 +185,7 @@
         <div class="zukan-progress-card">
           <div class="zukan-progress-row">
             <span>コンプリート率</span>
-            <span id="zukan-progress-text">0 / 21種 (0%)</span>
+            <span id="zukan-progress-text">0 / 63種 (0%)</span>
           </div>
           <div class="zukan-bar-track">
             <div id="zukan-bar-fill" class="zukan-bar-fill"></div>
@@ -234,12 +234,12 @@
 
         <div id="master-cert" class="master-cert is-hidden">
           <h3>🏆 ふざけ農園マスター認定証</h3>
-          <p>全21種のへんてこ果物をすべて収穫しました！あなたは立派なふざけ農園王です。</p>
+          <p>全63種のへんてこ果物をすべて収穫しました！あなたは立派なふざけ農園王です。</p>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div id="stat-collected" class="stat-val">0/21</div>
+            <div id="stat-collected" class="stat-val">0/63</div>
             <div class="stat-lbl">見つけた種類</div>
           </div>
           <div class="stat-card">
@@ -247,7 +247,7 @@
             <div class="stat-lbl">これまでに収穫</div>
           </div>
           <div class="stat-card">
-            <div id="stat-rare" class="stat-val">0/7</div>
+            <div id="stat-rare" class="stat-val">0/22</div>
             <div class="stat-lbl">激レア・伝説</div>
           </div>
           <div class="stat-card">
@@ -332,6 +332,7 @@
   </div>
 
   <script src="fruits.js"></script>
+  <script src="fruits_extra.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
